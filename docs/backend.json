@@ -1,0 +1,172 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user's profile and application settings within the FinanceFlow application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier matching the Firebase Authentication UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "appTitle": {
+          "type": "string",
+          "description": "Customized application title."
+        },
+        "fontSize": {
+          "type": "string",
+          "enum": ["sm", "base", "lg", "xl"],
+          "description": "Preferred font size scaling."
+        },
+        "bgColor": {
+          "type": "string",
+          "description": "Background color theme selection."
+        },
+        "sidebarStyle": {
+          "type": "string",
+          "enum": ["default", "floating", "inset", "glass"],
+          "description": "Visual style of the application sidebar.",
+          "default": "default"
+        },
+        "compactMode": {
+          "type": "boolean",
+          "description": "Toggle for dense UI spacing."
+        },
+        "showSummaryInHeader": {
+          "type": "boolean",
+          "description": "Preference to display summary cards at the top of pages."
+        },
+        "preferredCurrency": {
+          "type": "string",
+          "default": "BRL"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email"
+      ]
+    },
+    "Account": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Account",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "bankName": { "type": "string" },
+        "agency": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "currentBalance": { "type": "number" },
+        "initialBalance": { "type": "number" },
+        "accountType": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", format: "date-time" },
+        "updatedAt": { "type": "string", format: "date-time" }
+      },
+      "required": ["name", "bankName", "userId"]
+    },
+    "Category": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "iconName": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["name", "type", "userId"]
+    },
+    "Transaction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Transaction",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "interestRate": { "type": "number" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "accountId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "transactionDate": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["pending", "cleared"] },
+        "paymentMethod": { "type": "string" },
+        "paymentDetail": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "installmentNumber": { "type": "number" },
+        "totalInstallments": { "type": "number" },
+        "installmentGroupId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["description", "amount", "type", "accountId", "transactionDate", "userId"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "google.com"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "User profile and global settings."
+        }
+      },
+      {
+        "path": "/users/{userId}/accounts/{accountId}",
+        "definition": {
+          "entityName": "Account",
+          "schema": {
+            "$ref": "#/backend/entities/Account"
+          },
+          "description": "User financial accounts."
+        }
+      },
+      {
+        "path": "/users/{userId}/categories/{categoryId}",
+        "definition": {
+          "entityName": "Category",
+          "schema": {
+            "$ref": "#/backend/entities/Category"
+          },
+          "description": "Custom transaction categories."
+        }
+      },
+      {
+        "path": "/users/{userId}/transactions/{transactionId}",
+        "definition": {
+          "entityName": "Transaction",
+          "schema": {
+            "$ref": "#/backend/entities/Transaction"
+          },
+          "description": "User financial transactions."
+        }
+      }
+    ]
+  }
+}
